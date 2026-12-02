@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compre carros populares e usados selecionados 100% online na Apex Motors com garantia e entrega em casa.">
+    <title>Apex Motors | Concessionária Digital de Carros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/apex-motors-logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="topo">
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-logo" aria-label="Apex Motors - Início"><img src="assets/apex-motors-logo.png" alt="Apex Motors"></a>
+
+      <nav class="desktop-nav" aria-label="Navegação Principal">
+        <a href="index.html" class="active">Início</a>
+        <a href="#catalogo" class="">Estoque</a>
+        <a href="#simulador" class="">Financiamento</a>
+        <a href="#venda-seu-carro" class="">Venda seu Carro</a>
+        <a href="#sobre-nos" class="">Sobre Nós</a>
+        <a href="#contato" class="">Contato</a>
+      </nav>
+
+        <a href="#catalogo" class="btn btn-primary btn-sm header-cta-desktop">Comprar Online</a>
+
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="fullscreenMenu">
+          <span class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Fullscreen 100% Tela -->
+  <div class="fullscreen-menu" id="fullscreenMenu" aria-hidden="true">
+    <button type="button" class="menu-close-btn" id="menuCloseBtn" aria-label="Fechar menu">x</button>
+    <ul class="fullscreen-nav-list">
+        <li><a href="index.html" class="fullscreen-nav-link active">Início</a></li>
+        <li><a href="#catalogo" class="fullscreen-nav-link ">Estoque</a></li>
+        <li><a href="#simulador" class="fullscreen-nav-link ">Financiamento</a></li>
+        <li><a href="#venda-seu-carro" class="fullscreen-nav-link ">Venda seu Carro</a></li>
+        <li><a href="#sobre-nos" class="fullscreen-nav-link ">Sobre Nós</a></li>
+        <li><a href="#contato" class="fullscreen-nav-link ">Contato</a></li>
+    </ul>
+    <div class="fullscreen-menu-footer">
+      <a href="#catalogo" class="btn btn-primary">Ver Ofertas Online</a>
+      <span style="color: var(--text-muted); font-size: 0.85rem;">Atendimento Digital 24h • Entrega em todo Brasil</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION (Texto proporcional + Degradê preservado + Imagem visível) -->
+    <section class="hero" aria-label="Destaque Principal">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85" alt="Carro moderno em destaque na Apex Motors">
+      </div>
+      <div class="hero-gradient"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge hero-animate">Concessionária 100% Digital</span>
+          <h1 class="hero-title hero-animate">Seu próximo carro popular, <span>sem sair de casa.</span></h1>
+          <p class="hero-subtitle hero-animate">
+            Compre online com laudo cautelar aprovado, financiamento aprovado em minutos e entrega direta na sua garagem com 1 ano de garantia.
+          </p>
+          <div class="hero-actions hero-animate">
+            <a href="#catalogo" class="btn btn-primary">Explorar Carros</a>
+            <a href="#simulador" class="btn btn-outline">Simular Parcelas</a>
+          </div>
+
+          <div class="hero-metrics hero-animate">
+            <div class="metric-item">
+              <strong>+350</strong>
+              <span>Carros populares em estoque</span>
+            </div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Laudo cautelar aprovado</span>
+            </div>
+            <div class="metric-item">
+              <strong>7 dias</strong>
+              <span>Teste ou dinheiro de volta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEÇÃO DE CATÁLOGO DE CARROS (Overlay hover desktop / clique mobile) -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Estoque Selecionado</span>
+          <h2 class="section-title">Carros prontos para rodar</h2>
+          <p class="section-desc">
+            Modelos econômicos, revisados e clássicos selecionados com histórico transparente. Toque ou clique em um veículo para abrir sua ficha completa.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar veículos por categoria">
+          <button class="filter-chip active" data-filter="all">Todos os Modelos</button>
+          <button class="filter-chip" data-filter="hatch">Hatches Populares</button>
+          <button class="filter-chip" data-filter="sedan">Sedans Compactos</button>
+          <button class="filter-chip" data-filter="suv">SUVs de Entrada</button>
+          <button class="filter-chip" data-filter="usados">Usados</button>
+        </div>
+
+        <div class="cars-grid">
+
+        <!-- Card 1: Chevrolet Onix -->
+        <article class="car-card" data-category="hatch">
+          <div class="car-media">
+            <span class="car-badge-top">2024 • 18.400 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Chevrolet_Onix.jpg" alt ="Onix" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Onix LT</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.0 Turbo Flex • Câmbio Automático</li>
+                <li>Consumo médio: 13,8 km/l na cidade</li>
+                <li>Central MyLink + 6 Airbags + Laudo 100%</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Chevrolet Onix LT 1.0 Turbo 2024">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Hatch Popular</span>
+            <h3 class="car-title">Chevrolet Onix LT 1.0</h3>
+            <p class="car-meta">Automático • Flex • Único Dono</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 74.900</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Chevrolet Onix LT 1.0 Turbo 2024">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Hyundai HB20 -->
+        <article class="car-card" data-category="hatch">
+          <div class="car-media">
+            <span class="car-badge-top">2023 • 24.100 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Hyundai_HB20.jpg" alt="Hatchback moderno estilo Hyundai HB20" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • HB20 Comfort</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.0 Kappa • Câmbio Manual 5M</li>
+                <li>Consumo médio: 14,6 km/l na estrada</li>
+                <li>Multimídia 8" Apple CarPlay / Android Auto</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Hyundai HB20 Comfort 1.0 2023">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Hatch Econômico</span>
+            <h3 class="car-title">Hyundai HB20 Comfort</h3>
+            <p class="car-meta">Manual • Flex • Garantia de Fábrica</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 68.500</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Hyundai HB20 Comfort 1.0 2023">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Volkswagen Polo -->
+        <article class="car-card" data-category="hatch">
+          <div class="car-media">
+            <span class="car-badge-top">2024 • 12.900 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Volklswagen-Polo-Track.jpg" alt="Carro compacto esportivo estilo Volkswagen Polo" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Polo Track</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.0 MPI • Direção Elétrica</li>
+                <li>Controle de estabilidade + Assistente de rampa</li>
+                <li>IPVA 2026 Pago • Revisado na concessionária</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Volkswagen Polo Track 1.0 2024">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Hatch Compacto</span>
+            <h3 class="car-title">Volkswagen Polo Track</h3>
+            <p class="car-meta">Manual • Flex • Baixa Quilometragem</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 72.400</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Volkswagen Polo Track 1.0 2024">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Fiat Argo -->
+        <article class="car-card" data-category="hatch">
+          <div class="car-media">
+            <span class="car-badge-top">2023 • 31.000 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Fiat_Argo_Drive.jpg" alt="Hatchback vermelho estilo Fiat Argo" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Argo Drive</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.0 Firefly • Super econômico</li>
+                <li>Ar-condicionado digital + Volante multifuncional</li>
+                <li>Pneus novos + Entrega grátis em SP</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Fiat Argo Drive 1.0 2023">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Custo-Benefício</span>
+            <h3 class="car-title">Fiat Argo Drive 1.0</h3>
+            <p class="car-meta">Manual • Flex • Laudo Cautelar 100%</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 64.900</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Fiat Argo Drive 1.0 2023">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Toyota Yaris Sedan -->
+        <article class="car-card" data-category="sedan">
+          <div class="car-media">
+            <span class="car-badge-top">2023 • 27.500 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Toyota_Yaris_XL.webp" alt="Sedan compacto branco estilo Toyota Yaris" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Yaris XL Sedan</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.5 Dual VVT-i • Câmbio CVT 7 marchas</li>
+                <li>Porta-malas de 473 litros para família</li>
+                <li>7 Airbags + Revisões carimbadas</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Toyota Yaris XL Sedan 1.5 CVT 2023">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Sedan Familiar</span>
+            <h3 class="car-title">Toyota Yaris XL CVT</h3>
+            <p class="car-meta">Automático • Flex • Porta-malas 473L</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 83.900</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Toyota Yaris XL Sedan 1.5 CVT 2023">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Fiat Pulse SUV Compacto -->
+        <article class="car-card" data-category="suv">
+          <div class="car-media">
+            <span class="car-badge-top">2024 • 19.200 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Fiat_Pulse.jpeg" alt="SUV compacto moderno estilo Fiat Pulse" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Pulse Drive</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.3 Firefly • Câmbio Automático CVT</li>
+                <li>Faróis Full LED + Carregador por indução</li>
+                <li>Altura elevada do solo para conforto urbano</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Fiat Pulse Drive 1.3 CVT 2024">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">SUV de Entrada</span>
+            <h3 class="car-title">Fiat Pulse Drive 1.3</h3>
+            <p class="car-meta">Automático CVT • Flex • Completo</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 89.500</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Fiat Pulse Drive 1.3 CVT 2024">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Card Usado 1: Chevrolet Monza -->
+        <article class="car-card" data-category="usados">
+          <div class="car-media">
+            <span class="car-badge-top">1994 • 118.000 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Chevrolet_Monza.jpeg" alt="Chevrolet Monza clássico" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Chevrolet Monza</h4>
+              <ul class="overlay-specs">
+                <li>Motor 2.0 EFI • Câmbio Manual 5M</li>
+                <li>Interior original conservado + Direção hidráulica</li>
+                <li>Clássico nacional revisado • Documentação em dia</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Chevrolet Monza 2.0 EFI">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Usado • Clássico Nacional</span>
+            <h3 class="car-title">Chevrolet Monza</h3>
+            <p class="car-meta">Manual • Gasolina • Colecionável</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 26.900</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Chevrolet Monza 2.0 EFI">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card Usado 2: Chevrolet Omega 4.1 -->
+        <article class="car-card" data-category="usados">
+          <div class="car-media">
+            <span class="car-badge-top">1997 • 134.500 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Chevrolet_Omega_4.1.jpeg" alt="Chevrolet Omega 4.1" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Omega CD 4.1</h4>
+              <ul class="overlay-specs">
+                <li>Motor 4.1 6 Cilindros • Tração Traseira</li>
+                <li>Teto solar + Bancos em veludo + Painel digital</li>
+                <li>Ícone executivo • Laudo cautelar aprovado</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Chevrolet Omega CD 4.1">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Usado • Sedan Executivo</span>
+            <h3 class="car-title">Chevrolet Omega 4.1</h3>
+            <p class="car-meta">6 Cilindros • Tração Traseira • Completo</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 54.900</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Chevrolet Omega CD 4.1">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card Usado 3: Volkswagen Golf GTI G4 -->
+        <article class="car-card" data-category="usados">
+          <div class="car-media">
+            <span class="car-badge-top">2003 • 98.200 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Volkswagen_Golf_GTI.jpeg" alt="Volkswagen Golf GTI G4" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Golf GTI G4</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.8 20V Turbo • 180 cv</li>
+                <li>Bancos Recaro em couro + Rodas BBS 16"</li>
+                <li>Histórico de manutenção • Esportivo clássico</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Volkswagen Golf GTI G4 1.8 Turbo">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Usado • Hatch Esportivo</span>
+            <h3 class="car-title">Volkswagen Golf GTI G4</h3>
+            <p class="car-meta">1.8 Turbo • Bancos Recaro • Revisado</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 62.900</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Volkswagen Golf GTI G4 1.8 Turbo">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card Usado 4: Ford Fusion 2008 -->
+        <article class="car-card" data-category="usados">
+          <div class="car-media">
+            <span class="car-badge-top">2008 • 112.000 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Ford_Fusion.jpg" alt="Ford Fusion 2008" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Ford Fusion 2008</h4>
+              <ul class="overlay-specs">
+                <li>Motor 2.3 Duratec 16V • Câmbio Automático</li>
+                <li>Bancos em couro + Ar digital Dual Zone + 6 Airbags</li>
+                <li>Conforto premium • IPVA quitado e revisado</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Ford Fusion SEL 2.3 2008">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Usado • Sedan Médio</span>
+            <h3 class="car-title">Ford Fusion 2008</h3>
+            <p class="car-meta">Automático • Couro • Conforto Executivo</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 34.500</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Ford Fusion SEL 2.3 2008">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card Usado 5: Volkswagen Phaeton W12 6.0 -->
+        <article class="car-card" data-category="usados">
+          <div class="car-media">
+            <span class="car-badge-top">2006 • 76.400 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Volkswagen_Phaeton.jpeg" alt="Volkswagen Phaeton W12 6.0" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Phaeton W12 6.0</h4>
+              <ul class="overlay-specs">
+                <li>Motor 6.0 W12 • 450 cv • Tração Integral 4Motion</li>
+                <li>Suspensão pneumática + Bancos climatizados</li>
+                <li>Exemplar raro de coleção • Laudo 100% aprovado</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Volkswagen Phaeton W12 6.0">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Usado • Sedan de Luxo W12</span>
+            <h3 class="car-title">Volkswagen Phaeton W12 6.0</h3>
+            <p class="car-meta">W12 6.0 • 4Motion • Raridade</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>À vista ou financiado</small>
+                <strong>R$ 149.900</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Volkswagen Phaeton W12 6.0">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Card 12: Honda Civic LXS -->
+        <article class="car-card" data-category="sedan">
+          <div class="car-media">
+            <span class="car-badge-top">2012 • 96.000 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets\honda-civic-lxs.webp" alt="Honda Civic LXS" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Honda Civic LXS</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.8 i-VTEC Flex • Câmbio automático</li><li>Ar-condicionado digital + direção elétrica</li><li>Laudo cautelar aprovado • Documentação em dia</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Honda Civic LXS 1.8 2012">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Sedan • Selecionado</span>
+            <h3 class="car-title">Honda Civic LXS</h3>
+            <p class="car-meta">Sedan médio • Confortável • Revisado</p>
+            <div class="car-footer">
+              <div class="car-price"><small>À vista ou financiado</small><strong>R$ 59.900</strong></div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Honda Civic LXS 1.8 2012">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 13: Renault Sandero Zen -->
+        <article class="car-card" data-category="hatch">
+          <div class="car-media">
+            <span class="car-badge-top">2021 • 42.000 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets\renault--sandero-1-0.jpg" alt="Renault Sandero Zen" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Renault Sandero Zen</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.0 SCe Flex • Câmbio manual</li><li>Amplo espaço interno e porta-malas de 320L</li><li>Revisado • Histórico de manutenção</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Renault Sandero Zen 1.0 2021">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Hatch • Selecionado</span>
+            <h3 class="car-title">Renault Sandero Zen 1.0</h3>
+            <p class="car-meta">Manual • Flex • Econômico</p>
+            <div class="car-footer">
+              <div class="car-price"><small>À vista ou financiado</small><strong>R$ 49.900</strong></div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Renault Sandero Zen 1.0 2021">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 14: Jeep Renegade Sport -->
+        <article class="car-card" data-category="suv">
+          <div class="car-media">
+            <span class="car-badge-top">2020 • 51.000 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets\Jeep_renegade.webp" alt="Jeep Renegade Sport" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Jeep Renegade Sport</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.8 E.torQ Flex • Câmbio automático</li><li>Controles de estabilidade e tração</li><li>Laudo cautelar aprovado • Revisado</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Jeep Renegade Sport 1.8 2020">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">SUV • Selecionado</span>
+            <h3 class="car-title">Jeep Renegade Sport 1.8</h3>
+            <p class="car-meta">Automático • Flex • SUV compacto</p>
+            <div class="car-footer">
+              <div class="car-price"><small>À vista ou financiado</small><strong>R$ 79.900</strong></div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Jeep Renegade Sport 1.8 2020">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 15: Nissan Kicks SV -->
+        <article class="car-card" data-category="suv">
+          <div class="car-media">
+            <span class="car-badge-top">2019 • 58.000 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets\nissan-kicks-sv.jpeg" alt="Nissan Kicks SV" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Nissan Kicks SV</h4>
+              <ul class="overlay-specs">
+                <li>Motor 1.6 Flex • Câmbio CVT</li><li>Central multimídia + câmera de ré</li><li>Conforto urbano • Documentação em dia</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-buy-car="Nissan Kicks SV 1.6 CVT 2019">Reservar Online</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">SUV • Selecionado</span>
+            <h3 class="car-title">Nissan Kicks SV CVT</h3>
+            <p class="car-meta">Automático • Flex • SUV urbano</p>
+            <div class="car-footer">
+              <div class="car-price"><small>À vista ou financiado</small><strong>R$ 76.900</strong></div>
+              <button class="btn btn-primary btn-sm" data-buy-car="Nissan Kicks SV 1.6 CVT 2019">Comprar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 16: Chevrolet Opala SS 4.1 -->
+        <article class="car-card" data-category="usados">
+          <div class="car-media">
+            <span class="car-badge-top">Clássico • 148.500 km</span>
+            <span class="mobile-tap-hint">Toque para detalhes</span>
+            <img src="assets/Chevrolet-Opala.webp" alt="Chevrolet Opala SS vermelho" loading="lazy">
+            <div class="car-overlay">
+              <h4>Ficha Rápida • Chevrolet Opala SS 4.1</h4>
+              <ul class="overlay-specs">
+                <li>Motor 4.1 • 6 cilindros</li>
+                <li>Versão SS • Clássico esportivo nacional</li>
+                <li>Ano, quilometragem e histórico sob consulta</li>
+              </ul>
+              <button class="btn btn-outline btn-sm" data-simulate-car="Chevrolet Opala SS 4.1">Simular financiamento</button>
+            </div>
+          </div>
+          <div class="car-body">
+            <span class="car-category">Usado • Clássico Nacional</span>
+            <h3 class="car-title">Chevrolet Opala SS 4.1</h3>
+            <p class="car-meta">6 cilindros • Clássico esportivo</p>
+            <div class="car-footer">
+              <div class="car-price">
+                <small>Preço e condições</small>
+                <strong>R$ 225.000</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" data-simulate-car="Chevrolet Opala SS 4.1">Simular</button>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEÇÃO COMO FUNCIONA (Empilhamento GSAP no scroll mobile) -->
+    <section class="section section-alt" id="como-funciona">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Jornada Digital Simplificada</span>
+          <h2 class="section-title">Compre seu carro em 3 passos simples</h2>
+          <p class="section-desc">
+            Eliminamos a burocracia das lojas tradicionais para você fechar negócio com segurança pelo celular ou computador.
+          </p>
+        </div>
+
+        <div class="steps-grid mobile-stack-group">
+          <article class="step-card stack-card-mobile">
+            <div class="step-number">01</div>
+            <h3>Escolha e analise o laudo</h3>
+            <p>Navegue pelos carros disponíveis, confira fotos reais em alta definição e acesse o laudo cautelar completo antes mesmo de reservar.</p>
+          </article>
+
+          <article class="step-card stack-card-mobile">
+            <div class="step-number">02</div>
+            <h3>Simule e aprove o crédito</h3>
+            <p>Faça o pagamento via PIX, use seu carro atual na troca ou financie em até 60x com aprovação digital em menos de 10 minutos.</p>
+          </article>
+
+          <article class="step-card stack-card-mobile">
+            <div class="step-number">03</div>
+            <h3>Receba em casa com garantia</h3>
+            <p>Assine o contrato digitalmente e receba o veículo higienizado na sua porta com 1 ano de garantia mecânica Apex Care.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEÇÃO SIMULADOR ONLINE INTERATIVO -->
+    <section class="section" id="simulador">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Planejamento Transparente</span>
+          <h2 class="section-title">Simule seu financiamento agora</h2>
+          <p class="section-desc">
+            Calcule parcelas estimadas sem comprometer seu CPF e descubra como cabe no seu orçamento mensal.
+          </p>
+        </div>
+
+        <div class="simulator-box">
+          <div>
+            <div class="form-group">
+              <label for="simVehicle">Selecione o modelo desejado</label>
+              <select id="simVehicle" class="form-control">
+                <option value="26900">Chevrolet Monza 2.0 EFI — R$ 26.900</option>
+                <option value="34500">Ford Fusion SEL 2.3 2008 — R$ 34.500</option>
+                <option value="54900">Chevrolet Omega CD 4.1 — R$ 54.900</option>
+                <option value="62900">Volkswagen Golf GTI G4 — R$ 62.900</option>
+                <option value="64900">Fiat Argo Drive 1.0 — R$ 64.900</option>
+                <option value="68500">Hyundai HB20 Comfort 1.0 — R$ 68.500</option>
+                <option value="72400">Volkswagen Polo Track 1.0 — R$ 72.400</option>
+                <option value="74900" selected>Chevrolet Onix LT 1.0 Turbo — R$ 74.900</option>
+                <option value="83900">Toyota Yaris XL Sedan CVT — R$ 83.900</option>
+                <option value="89500">Fiat Pulse Drive 1.3 CVT — R$ 89.500</option>
+                <option value="149900">Volkswagen Phaeton W12 6.0 — R$ 149.900</option>
+                <option value="59900">Honda Civic LXS 1.8 2012 — R$ 59.900</option>
+                <option value="49900">Renault Sandero Zen 1.0 2021 — R$ 49.900</option>
+                <option value="79900">Jeep Renegade Sport 1.8 2020 — R$ 79.900</option>
+                <option value="76900">Nissan Kicks SV 1.6 CVT 2019 — R$ 76.900</option>
+                <option value="225000">Chevrolet Opala SS 4.1 — R$ 225.000</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="simDownPayment">Valor de Entrada (R$)</label>
+              <input type="number" id="simDownPayment" class="form-control" value="20000" min="0" step="1000">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="simMonths">Prazo de Pagamento</label>
+              <select id="simMonths" class="form-control">
+                <option value="24">24 meses</option>
+                <option value="36">36 meses</option>
+                <option value="48" selected>48 meses</option>
+                <option value="60">60 meses</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="simulator-result">
+            <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Parcela Estimada</span>
+            <div class="result-value" id="simMonthlyValue">R$ 1.576,40</div>
+            <p id="simSummary" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              Entrada de R$ 20.000,00 + 48x fixas
+            </p>
+            <p class="simulator-note">Você pode simular sem informar nome, e-mail ou telefone.</p>
+            <button class="btn btn-primary" style="width: 100%;" data-buy-car="Simulação Personalizada Apex Motors">Solicitar proposta (opcional)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SEÇÃO DEPOIMENTOS DE CLIENTES -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Quem já comprou aprova</span>
+          <h2 class="section-title">Histórias reais de clientes Apex Motors</h2>
+          <p class="section-desc">
+            Nota 4.9/5 em satisfação com entrega pontual e transparência na documentação.
+          </p>
+        </div>
+
+        <div class="testimonials-grid mobile-stack-group">
+          <article class="testimonial-card stack-card-mobile">
+            <div class="stars" aria-label="5 estrelas">★★★★★</div>
+            <p class="testimonial-text">"Fechei meu Onix 1.0 pelo celular na terça-feira e na quinta o carro chegou no meu condomínio impecável e já transferido."</p>
+            <div class="testimonial-author">Mariana Costa</div>
+            <div class="testimonial-car">Comprou Chevrolet Onix LT • São Paulo, SP</div>
+          </article>
+
+          <article class="testimonial-card stack-card-mobile">
+            <div class="stars" aria-label="5 estrelas">★★★★★</div>
+            <p class="testimonial-text">"O laudo cautelar detalhado me deu total confiança. Usei meu carro antigo na entrada com avaliação justa sem precisar rodar lojas."</p>
+            <div class="testimonial-author">Rafael Mendes</div>
+            <div class="testimonial-car">Comprou Hyundai HB20 • Campinas, SP</div>
+          </article>
+
+          <article class="testimonial-card stack-card-mobile">
+            <div class="stars" aria-label="5 estrelas">★★★★★</div>
+            <p class="testimonial-text">"Atendimento rápido, zero taxas escondidas e parcelas exatamente como apareceram no simulador do site. Recomendo muito!"</p>
+            <div class="testimonial-author">Fernanda Lima</div>
+            <div class="testimonial-car">Comprou Fiat Argo Drive • Curitiba, PR</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="section section-alt" id="venda-seu-carro">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Avaliação simplificada</span>
+        <h2 class="section-title">Venda seu carro para a Apex</h2>
+        <p class="section-desc">Informe os dados do veículo e nossa equipe entrará em contato para orientar a avaliação.</p>
+      </div>
+      <div class="simulator-box">
+        <form id="sellCarForm">
+          <div class="form-group"><label for="sellModel">Marca e modelo</label><input class="form-control" id="sellModel" required placeholder="Ex.: Volkswagen Gol 2021"></div>
+          <div class="form-group"><label for="sellKm">Quilometragem</label><input class="form-control" id="sellKm" type="number" min="0" required placeholder="Ex.: 45000"></div>
+          <div class="form-group"><label for="sellPhone">WhatsApp <span class="field-optional">(opcional)</span></label><input class="form-control" id="sellPhone" type="tel" placeholder="(11) 99999-9999"></div>
+          <button class="btn btn-primary" type="submit">Solicitar avaliação</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sobre-nos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Sobre a Apex Motors</span>
+        <h2 class="section-title">Transparência em cada etapa</h2>
+        <p class="section-desc">Somos uma concessionária digital focada em facilitar a escolha, a avaliação e a compra do seu próximo veículo.</p>
+      </div>
+      <div class="steps-grid mobile-stack-group">
+        <article class="step-card stack-card-mobile"><div class="step-number">180</div><h3>Itens inspecionados</h3><p>Veículos selecionados com atenção à estrutura, mecânica, elétrica e documentação.</p></article>
+        <article class="step-card stack-card-mobile"><div class="step-number">100%</div><h3>Processo digital</h3><p>Consulte os detalhes do veículo e solicite atendimento sem sair de casa.</p></article>
+        <article class="step-card stack-card-mobile"><div class="step-number">24h</div><h3>Atendimento online</h3><p>Envie sua solicitação e nossa equipe dará continuidade ao atendimento.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#topo" class="brand-logo" aria-label="Apex Motors - Início"><img src="assets/apex-motors-logo.png" alt="Apex Motors"></a>
+          <p>A concessionária digital feita para quem busca carros populares revisados, transparência total e compra 100% online com entrega na porta de casa.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="#catalogo">Estoque Completo</a></li>
+            <li><a href="#simulador">Simular Financiamento</a></li>
+            <li><a href="#venda-seu-carro">Vender meu Veículo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul class="footer-links">
+            <li><a href="#sobre-nos">Sobre a Apex Motors</a></li>
+            <li><a href="#contato">Central de Atendimento</a></li>
+            <li><a href="#garantia">Garantia de 1 Ano</a></li>
+            <li><a href="#laudo">Laudo Cautelar Aprovado</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato & Unidade</h4>
+          <p>Av. das Nações Unidas, 14200 — São Paulo, SP</p>
+          <p style="margin-top: 0.5rem;">WhatsApp: (11) 99999-9999</p>
+          <p>contato@apexmotors.com.br</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Apex Motors Concessionária Digital. Todos os direitos reservados.</span>
+        <span>Projeto Web • UX/UI & Vibe Coding</span>
+      </div>
+    </div>
+  </footer>
+
+  
+  <!-- Modal Expandido de Detalhes do Veículo (Estilo Mercado Livre) -->
+  <div class="modal-backdrop" id="carDetailsModal" role="dialog" aria-modal="true" aria-labelledby="detailCarTitle">
+    <div class="modal-card car-detail-modal">
+      <button class="modal-close" id="closeDetailModalBtn" aria-label="Fechar detalhes">&times;</button>
+      
+      <div class="detail-grid">
+        <div class="detail-media">
+          <span class="detail-badge" id="detailCarBadge">2024 • 18.400 km</span>
+          <img id="detailCarImg" src="" alt="Foto do veículo selecionado">
+        </div>
+
+        <div class="detail-info">
+          <span class="section-tag" id="detailCarCategory">Categoria</span>
+          <h3 id="detailCarTitle" class="detail-title">Nome do Carro</h3>
+          <p id="detailCarMeta" class="detail-meta">Automático • Flex</p>
+
+          <div class="detail-specs-box">
+            <h4>Destaques e Ficha Técnica</h4>
+            <ul id="detailCarSpecs" class="detail-specs-list"></ul>
+          </div>
+
+          <div class="detail-price-box">
+            <small>Valor à vista ou financiado</small>
+            <strong id="detailCarPrice">R$ 00.000</strong>
+          </div>
+
+          <div class="detail-actions">
+            <button type="button" class="btn btn-primary" id="detailBuyBtn" style="width: 100%;">
+              Comprar Online Agora
+            </button>
+            <button type="button" class="btn btn-outline" id="detailSimBtn" style="width: 100%;">
+              Simular Financiamento
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Interativo de Reserva Online -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="Fechar janela">&times;</button>
+      <span class="section-tag">Reserva Digital Sem Compromisso</span>
+      <h3 id="modalTitle" style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.4rem;">Solicitar proposta</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Veículo selecionado: <strong id="modalCarName" style="color: var(--text);">—</strong></p>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="clientName">Nome Completo</label>
+          <input type="text" id="clientName" class="form-control" placeholder="Ex: Lucas Oliveira" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="clientPhone">WhatsApp com DDD</label>
+          <input type="tel" id="clientPhone" class="form-control" placeholder="(11) 99999-9999" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="clientPayment">Forma de Pagamento Pretendida</label>
+          <select id="clientPayment" class="form-control">
+            <option>Financiamento Online (Aprovação Rápida)</option>
+            <option>À Vista (PIX / TED com desconto)</option>
+            <option>Usado na Troca + Diferença</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Solicitar Proposta e Laudo</button>
+      </form>
+
+      <div id="bookingFeedback" style="display: none; text-align: center; padding: 1.5rem 0;">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✅</div>
+        <h4 style="font-family: var(--font-display); margin-bottom: 0.4rem;">Solicitação registrada!</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Sua solicitação foi registrada nesta demonstração. Como os dados de contato são opcionais, informe-os apenas quando desejar receber um retorno da equipe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
