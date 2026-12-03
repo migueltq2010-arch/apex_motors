@@ -181,6 +181,8 @@
     if (modalName) modalName.textContent = name || "Veículo selecionado";
     if (bookingForm) {
       bookingForm.reset();
+      clientNameInput?.setCustomValidity("");
+      clientPhoneInput?.setCustomValidity("");
       bookingForm.style.display = "block";
     }
     if (bookingFeedback) bookingFeedback.style.display = "none";
@@ -201,35 +203,52 @@
     if (event.target === modal) closeModal();
   });
 
+  const clientNameInput = $("#clientName");
+  const clientPhoneInput = $("#clientPhone");
+
+  // Mantém o telefone em formato brasileiro e valida DDD + número.
+  const formatBrazilianPhone = (value) => {
+    const digits = value.replace(/\D/g, "").slice(0, 11);
+    if (!digits) return "";
+    if (digits.length <= 2) return `(${digits}`;
+
+    const areaCode = digits.slice(0, 2);
+    const subscriber = digits.slice(2);
+    if (digits.length <= 10) {
+      return `(${areaCode}) ${subscriber.slice(0, 4)}${subscriber.length > 4 ? `-${subscriber.slice(4)}` : ""}`;
+    }
+    return `(${areaCode}) ${subscriber.slice(0, 5)}${subscriber.length > 5 ? `-${subscriber.slice(5)}` : ""}`;
+  };
+
+  clientPhoneInput?.addEventListener("input", () => {
+    const formatted = formatBrazilianPhone(clientPhoneInput.value);
+    clientPhoneInput.value = formatted;
+    clientPhoneInput.setCustomValidity("");
+  });
+  clientNameInput?.addEventListener("input", () => clientNameInput.setCustomValidity(""));
+
   bookingForm?.addEventListener("submit", (event) => {
-      event.preventDefault();
+    event.preventDefault();
+    if (!clientNameInput || !clientPhoneInput) return;
 
-      const nameInput = $("#clientName");
-      const phoneInput = $("#clientPhone");
+    const clientName = clientNameInput.value.trim();
+    const phoneDigits = clientPhoneInput.value.replace(/\D/g, "");
 
-      const nome = nameInput ? nameInput.value.trim() : "";
-      const telefone = phoneInput ? phoneInput.value.trim() : "";
+    clientNameInput.setCustomValidity(
+      clientName.length < 3 ? "Informe seu nome completo (mínimo de 3 caracteres)." : ""
+    );
+    clientPhoneInput.setCustomValidity(
+      phoneDigits.length !== 10 && phoneDigits.length !== 11
+        ? "Informe um WhatsApp válido com DDD e número (10 ou 11 dígitos)."
+        : ""
+    );
 
-      // 1. Validação do Nome Completo (exige nome e sobrenome)
-      const partesNome = nome.split(/\s+/);
-      if (nome === "" || partesNome.length < 2) {
-        alert("Por favor, informe seu nome completo (nome e sobrenome).");
-        nameInput?.focus();
-        return;
-      }
+    if (!bookingForm.reportValidity()) return;
 
-      // 2. Validação do Telefone (remove caracteres não numéricos e valida o tamanho mínimo)
-      const apenasNumeros = telefone.replace(/\D/g, "");
-      if (apenasNumeros.length < 10) {
-        alert("Por favor, informe um número de WhatsApp válido com o DDD.");
-        phoneInput?.focus();
-        return;
-      }
-
-      // Se passar pelas validações, avança para a tela de sucesso
-      if (bookingFeedback) bookingFeedback.style.display = "block";
-      bookingForm.style.display = "none";
-    });
+    clientNameInput.value = clientName;
+    if (bookingFeedback) bookingFeedback.style.display = "block";
+    bookingForm.style.display = "none";
+  });
 
   // 6. Simulador de Financiamento
   const vehicle = $("#simVehicle");
@@ -304,6 +323,27 @@
       form.reset();
     });
   });
+
+
+
+  // APEX HERO RIGHTWARD MARQUEE — GSAP com fallback CSS
+  const heroShowcase = $(".hero-showcase");
+  const heroCarsTrack = $(".hero-cars-track", heroShowcase);
+  if (!reducedMotion && heroShowcase && heroCarsTrack && window.gsap) {
+    heroShowcase.classList.add("is-gsap");
+    gsap.set(heroCarsTrack, { xPercent: -50 });
+    const heroMarqueeTween = gsap.to(heroCarsTrack, {
+      xPercent: 0,
+      duration: 48,
+      ease: "none",
+      repeat: -1
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) heroMarqueeTween.pause();
+      else heroMarqueeTween.resume();
+    });
+  }
 
   // 8. Animações GSAP & ScrollTrigger (Surgimento ao rolar + Empilhamento no Mobile)
   if (!reducedMotion && window.gsap && window.ScrollTrigger) {
