@@ -41,6 +41,36 @@ button { cursor: pointer; }
 
 .container { width: min(var(--container), calc(100% - 40px)); margin-inline: auto; }
 
+/* ===== APEX MOTORS - CUSTOM SCROLLBAR ===== */
+
+/* Chrome, Edge e Safari */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #070D19;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #60A5FA,
+        #2563EB
+    );
+    border-radius: 20px;
+    border: 2px solid #070D19;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #93C5FD;
+}
+
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #3B82F6 #070D19;
+}
 /* Header & Navegação */
 .site-header {
   position: sticky;
