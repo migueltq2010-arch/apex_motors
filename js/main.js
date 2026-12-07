@@ -5,12 +5,15 @@
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 2. Menu Fullscreen acessível
+    // 2. Menu Fullscreen acessível
   const menuButton = $("#hamburgerBtn");
   const menu = $("#fullscreenMenu");
   const menuCloseButton = $("#menuCloseBtn");
   const setMenu = (open) => {
     if (!menuButton || !menu) return;
+    if (!open && menu.contains(document.activeElement)) {
+      document.activeElement.blur(); // Resolve o aviso de aria-hidden no console
+    }
     menuButton.classList.toggle("is-active", open);
     menu.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", String(open));
@@ -24,8 +27,23 @@
   });
   menuCloseButton?.addEventListener("click", () => setMenu(false));
 
-  $$(".fullscreen-nav-link, .fullscreen-menu-footer a").forEach((link) => {
-    link.addEventListener("click", () => setMenu(false));
+  // Faz todos os links âncora (#contato, #catalogo, etc.) fecharem o menu e descerem suavemente
+  $$('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+
+      const targetSection = $(targetId);
+      if (targetSection) {
+        event.preventDefault();
+        setMenu(false); // Fecha o menu mobile se estiver aberto
+
+        // Aguarda um instante para destravar o scroll do body e rola até a seção
+        setTimeout(() => {
+          targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
+      }
+    });
   });
 
   document.addEventListener("keydown", (event) => {
@@ -34,7 +52,7 @@
       closeModal();
     }
   });
-
+  
   // 3. Filtros de categoria (Início & Estoque, incluindo Usados)
   const filterButtons = $$(".filter-chip");
   const carCards = $$(".car-card");
