@@ -264,6 +264,26 @@
     if (!bookingForm.reportValidity()) return;
 
     clientNameInput.value = clientName;
+
+    // Easter egg: nome "Recalculando" + telefone válido abre o poema secreto.
+    const selectedVehicle = (modalName?.textContent || "").toLocaleLowerCase("pt-BR");
+    const isOmega41 = selectedVehicle.includes("omega") && selectedVehicle.includes("4.1");
+
+    if (clientName.toLocaleLowerCase("pt-BR") === "recalculando" && isOmega41) {
+      let secretAccessGranted = false;
+      try {
+        sessionStorage.setItem("apex_recalculando_access", "1");
+        secretAccessGranted = sessionStorage.getItem("apex_recalculando_access") === "1";
+      } catch (error) {
+        // Se o armazenamento estiver bloqueado, mantém o fluxo normal de sucesso.
+      }
+
+      if (secretAccessGranted) {
+        window.location.href = "detalhe.html";
+        return;
+      }
+    }
+
     if (bookingFeedback) bookingFeedback.style.display = "block";
     bookingForm.style.display = "none";
   });
