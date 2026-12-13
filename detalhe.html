@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070D19">
+  <title>Recalculando | Apex Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/emblema-logo.png">
+  <script>
+    // A página só permanece aberta quando veio do envio válido do formulário.
+    (() => {
+      let authorized = false;
+      try {
+        authorized = sessionStorage.getItem("apex_recalculando_access") === "1";
+        sessionStorage.removeItem("apex_recalculando_access");
+      } catch (error) {}
+      if (!authorized) window.location.replace("index.html");
+    })();
+  </script>
+  <style>
+    .recalculando-hero {
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 78% 15%, rgba(59, 130, 246, 0.20), transparent 52%),
+        linear-gradient(135deg, #0c1526, #070d19);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .recalculando-hero .container { padding-block: 76px; }
+    .recalculando-hero .section-title { margin-bottom: 14px; }
+    .recalculando-hero .section-desc { max-width: 560px; }
+    .recalculando-poem-wrap {
+      width: min(760px, 100%);
+      margin: 0 auto 58px;
+      padding: clamp(26px, 5vw, 52px);
+      background: linear-gradient(145deg, rgba(17, 30, 54, .78), rgba(7, 13, 25, .5));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+    .recalculando-poem-title {
+      margin: 0 0 34px;
+      color: var(--pastel-white);
+      font: 800 clamp(1.8rem, 4vw, 2.65rem)/1.15 var(--font-display);
+      letter-spacing: -.04em;
+    }
+    .recalculando-poem-title span { color: var(--primary-hover); }
+    .recalculando-poem {
+      color: #d5dfef;
+      font-size: clamp(.94rem, 1.3vw, 1.04rem);
+      line-height: 1.95;
+      overflow-wrap: anywhere;
+    }
+    .recalculando-poem p { margin: 0 0 4px; }
+    .recalculando-poem br { display: block; content: ""; margin: 0 0 17px; }
+    .recalculando-poem p:last-child {
+      margin-top: 28px;
+      color: var(--pastel-white);
+      font-weight: 800;
+    }
+    .recalculando-footer-label {
+      margin: 0 0 24px;
+      color: var(--primary-hover);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .recalculando-hero { min-height: 280px; }
+      .recalculando-hero .container { padding-block: 58px; }
+      .recalculando-poem-wrap { margin-bottom: 42px; border-radius: 12px; }
+    }
+  </style>
+</head>
+<body id="topo">
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-logo" aria-label="Apex Motors - Início"><img src="assets/apex-motors-logo.png" alt="Apex Motors"></a>
+
+      <nav class="desktop-nav" aria-label="Navegação Principal">
+        <a href="index.html" class="active">Início</a>
+        <a href="#catalogo" class="">Estoque</a>
+        <a href="#simulador" class="">Financiamento</a>
+        <a href="#venda-seu-carro" class="">Venda seu Carro</a>
+        <a href="#sobre-nos" class="">Sobre Nós</a>
+        <a href="#contato" class="">Contato</a>
+      </nav>
+
+        <a href="#catalogo" class="btn btn-primary btn-sm header-cta-desktop">Comprar Online</a>
+
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="fullscreenMenu">
+          <span class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Fullscreen 100% Tela -->
+  <div class="fullscreen-menu" id="fullscreenMenu" aria-hidden="true">
+    <button type="button" class="menu-close-btn" id="menuCloseBtn" aria-label="Fechar menu">x</button>
+    <ul class="fullscreen-nav-list">
+        <li><a href="index.html" class="fullscreen-nav-link active">Início</a></li>
+        <li><a href="#catalogo" class="fullscreen-nav-link ">Estoque</a></li>
+        <li><a href="#simulador" class="fullscreen-nav-link ">Financiamento</a></li>
+        <li><a href="#venda-seu-carro" class="fullscreen-nav-link ">Venda seu Carro</a></li>
+        <li><a href="#sobre-nos" class="fullscreen-nav-link ">Sobre Nós</a></li>
+        <li><a href="#contato" class="fullscreen-nav-link ">Contato</a></li>
+    </ul>
+    <div class="fullscreen-menu-footer">
+      <a href="#catalogo" class="btn btn-primary">Ver Ofertas Online</a>
+      <span style="color: var(--text-muted); font-size: 0.85rem;">Atendimento Digital 24h • Entrega em todo Brasil</span>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <section id="contato">
+     <div class="container">
+      <article class="recalculando-poem-wrap" aria-labelledby="poema-title">
+        <h2 class="recalculando-poem-title" id="poema-title"><span>Recalculando</span></h2>
+        <div class="recalculando-poem">
+          <p style="text-align: left;">Eu peguei meu carro, um belo Chevrolet Omega 4.1, e decidi pegar a estrada.<br>
+
+Na intenção de descobrir uma nova cidade ao final dela, conhecer a cultura local, um lugar para morar e, quem sabe, ser feliz.<br>
+Mas o asfalto acabou.<br>
+E o fim da rodovia dava em Roma.<br>
+<br>
+Maldita Roma!
+<br>
+            <br>
+E- eu não queria chegar em Roma...<br>
+Eu não queria Roma.<br>
+Conheço cada esquina dessa cidade até demais.<br>
+Não me orgulho de ter aprendido a decorá-la tão bem...<br>
+<br>
+Eu peguei o retorno mais rápido possível e voltei à estrada.<br>
+Dessa vez peguei outros caminhos.<br>
+Dessa vez entrei em outras estradas desconhecidas.<br>
+Achei um velho posto de um colega que não via há anos, reabasteci o carro e voltei à estrada.<br>
+<br>
+Eu estava seguindo nessa estrada por dias!<br>
+Até que o horizonte me traiu:<br>
+as mesmas ruas.<br>
+As mesmas pedras.<br>
+Roma de novo.<br>
+<br>
+"O- O que eu fiz de errado? E- Eu fiz tudo diferente pra não chegar em Roma novamente!"<br>
+Foi o que pensei.<br>
+<br>
+Retornei e fiz várias tentativas mal sucedidas de não chegar em Roma.<br>
+Foram dias.<br>
+Meses.<br>
+Anos. <br>
+<br>
+Até que olhei o histórico do GPS<br>
+e entendi a armadilha:<br>
+eu só andei em círculos.<br>
+Nunca cheguei a outras cidades<br>
+porque a minha mente só sabia gritar<br>
+"não chegue em Roma".<br>
+<br>
+Mas mesmo assim acabava me deparando com as mesmas ruas.<br>
+Mesmas casas.<br>
+Mesmos comércios.<br>
+Dando voltas eternas naquele maldito Coliseu.<br>
+<br>
+Todos os caminhos levam a Roma.<br>
+Eu não quero Roma.<br>
+Eu nunca mais vou querer ir a Roma.<br>
+Eu nunca quis Roma.<br>
+Vou ter que me contentar com Roma?<br>
+Não suporto o fato de Roma ser o único destino.<br>
+<br>
+Eu odeio Roma.</p>
+        </div>
+      </article>
+     </div>
+     <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#topo" class="brand-logo" aria-label="Apex Motors - Início"><img src="assets/apex-motors-logo.png" alt="Apex Motors"></a>
+          <p>A concessionária digital feita para quem busca carros populares revisados, transparência total e compra 100% online com entrega na porta de casa.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="#catalogo">Estoque Completo</a></li>
+            <li><a href="#simulador">Simular Financiamento</a></li>
+            <li><a href="#venda-seu-carro">Vender meu Veículo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul class="footer-links">
+            <li><a href="#sobre-nos">Sobre a Apex Motors</a></li>
+            <li><a href="#contato">Central de Atendimento</a></li>
+            <li><a href="#garantia">Garantia de 1 Ano</a></li>
+            <li><a href="#laudo">Laudo Cautelar Aprovado</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato & Unidade</h4>
+          <p>Av. das Nações Unidas, 14200 — São Paulo, SP</p>
+          <p style="margin-top: 0.5rem;">WhatsApp: (11) 99999-9999</p>
+          <p>contato@apexmotors.com.br</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Apex Motors Concessionária Digital. Todos os direitos reservados.</span>
+        <span>Projeto Web • UX/UI & Vibe Coding</span>
+      </div>
+     </div>
+    </section>
+  </footer>
+  <script>
+    (() => {
+      const button = document.getElementById("hamburgerBtn");
+      const menu = document.getElementById("fullscreenMenu");
+      const close = document.getElementById("menuCloseBtn");
+      const setMenu = (open) => {
+        if (!button || !menu) return;
+        button.classList.toggle("is-active", open);
+        menu.classList.toggle("is-open", open);
+        button.setAttribute("aria-expanded", String(open));
+        button.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+        menu.setAttribute("aria-hidden", String(!open));
+        document.body.classList.toggle("menu-open", open);
+      };
+      button?.addEventListener("click", () => setMenu(button.getAttribute("aria-expanded") !== "true"));
+      close?.addEventListener("click", () => setMenu(false));
+      menu?.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener("click", () => setMenu(false)));
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") setMenu(false); });
+    })();
+  </script>
+</body>
+</html>
